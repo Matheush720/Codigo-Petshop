@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Generic;
+
+class Program {
+  public static void Main (string[] args) {
+
+    // Criando um novo PetShop
+    PetShop meuPetShop = new PetShop();
+
+    // Criando os animais solicitados
+    cachorro davi = new cachorro("Davi", "Calabreso", 40);
+    gato raquel = new gato("Raquel", "Preto", 40);
+    papagaio maya = new papagaio("Maya", "Castanha", "Norte", 40);
+
+    // Adicionando os animais no PetShop
+    meuPetShop.AdicionarAnimal(davi);
+    meuPetShop.AdicionarAnimal(raquel);
+    meuPetShop.AdicionarAnimal(maya);
+
+    // Exibindo todos os animais cadastrados
+    meuPetShop.ListarAnimais();
+  }
+}
+
+// Classe base Animal
+public class animal {
+    public int Idade;
+    public string Nome;
+
+    // Construtor da classe animal
+    public animal(string nome, int idade) {
+        Nome = nome;
+        Idade = idade;
+    }
+
+    // Método genérico para emitir som
+    public virtual void EmitirSom() {
+        Console.WriteLine("Som genérico de animal");
+    }
+
+    // Método genérico para exibir informações
+    public virtual void ExibirInfo() {
+        Console.WriteLine($"{Nome} tem {Idade} anos de idade");
+    }     
+}
+
+// Classe Cachorro herda de Animal
+public class cachorro : animal {
+    public string Raca;
+
+    // Construtor do cachorro
+    public cachorro(string nome, string raca, int idade) : base(nome, idade) {
+        Raca = raca;
+    }
+
+    // Som do cachorro
+    public override void EmitirSom() {
+        Console.WriteLine("O cachorro faz au au");
+    }
+
+    // Informações do cachorro
+    public override void ExibirInfo() {
+        Console.WriteLine($"{Nome} tem {Idade} anos e é da raça {Raca}");
+    }
+}
+
+// Classe Gato herda de Animal
+public class gato : animal {
+    public string Cor;
+
+    // Construtor do gato
+    public gato(string nome, string cor, int idade) : base(nome, idade) {
+        Cor = cor;
+    }
+
+    // Som do gato
+    public override void EmitirSom() {
+        Console.WriteLine("O gato faz miau");
+    }
+
+    // Informações do gato
+    public override void ExibirInfo() {
+        Console.WriteLine($"{Nome} tem {Idade} anos e é da cor {Cor}");
+    }
+}
+
+// Classe Papagaio herda de Animal
+public class papagaio : animal {
+  public string Cor;
+  public string Origem;
+
+  // Construtor do papagaio
+  public papagaio(string nome, string cor, string origem, int idade) : base(nome, idade) {
+      Cor = cor;
+      Origem = origem;
+  }
+
+  // Som do papagaio
+  public override void EmitirSom() {
+      Console.WriteLine("O papagaio fala curupaco curupaco");
+  }
+
+  // Informações do papagaio
+  public override void ExibirInfo() {
+      Console.WriteLine($"{Nome} tem {Idade} anos, é da cor {Cor} e veio da região {Origem}");
+  }
+}
+
+// Classe PetShop contém lista de animais
+class PetShop {
+    public List<animal> animais = new List<animal>();
+
+    // Método para adicionar animal
+    public void AdicionarAnimal(animal a) {
+        animais.Add(a);
+        Console.WriteLine($"{a.Nome} foi cadastrado no PetShop!\n");
+    }
+
+    // Método para listar animais
+    public void ListarAnimais() {
+        Console.WriteLine("\n--- Lista de Animais do PetShop ---\n");
+        foreach (animal a in animais) {
+            a.ExibirInfo();
+            a.EmitirSom();
+            Console.WriteLine("/..........................................................//........................................................../\n");
+        }
+    }
+}
